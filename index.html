@@ -72,6 +72,14 @@
         </div>
       </form>
       <div id="authMsg" class="status hidden"></div>
+      <div id="resetPasswordBox" class="card">
+  <h3>نوی پټنوم جوړول</h3>
+  <label>نوی پټنوم</label>
+  <input id="newPassword" type="password" minlength="6" placeholder="نوی پټنوم">
+  <label>پټنوم بیا ولیکه</label>
+  <input id="confirmPassword" type="password" minlength="6" placeholder="پټنوم تایید کړه">
+  <button type="button" onclick="updatePassword()">پټنوم ثبتول</button>
+    </div>
     </div>
   </section>
 
@@ -178,14 +186,35 @@ document.getElementById('authForm').addEventListener('submit',async e=>{
   message('authMsg','په بریالیتوب ننوتل وشول.');
 });
 async function signUp(){
-  const name=document.getElementById('authName').value.trim();
-  const email=document.getElementById('authEmail').value.trim();
-  const password=document.getElementById('authPassword').value;
-  if(!name||!email||password.length<6){message('authMsg','نوم، سم برېښنالیک او لږ تر لږه ۶ توري پټنوم ولیکئ.',true);return}
-  const {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name:name}}});
-  if(error){message('authMsg',error.message,true);return}
-  if(data.session){currentUser=data.user;await refreshSession();message('authMsg','حساب جوړ شو او ننوتل هم وشول.')}
-  else{message('authMsg','حساب جوړ شو. خپل برېښنالیک وګورئ او د تایید لینک خلاص کړئ، بیا ننوتل وکړئ.')}
+  const name = document.getElementById('authName').value.trim();
+  const email = document.getElementById('authEmail').value.trim();
+  const password = document.getElementById('authPassword').value;
+
+  if (!name || !email || password.length < 6) {
+    message('authMsg', 'نوم، سم برېښنالیک او لږ تر لږه ۶ توري پټنوم ولیکئ.', true);
+    return;
+  }
+
+  const { data, error } = await sb.auth.signUp({
+    email,
+    password,
+    options: {
+      data: { full_name: name }
+    }
+  });
+
+  if (error) {
+    message('authMsg', error.message, true);
+    return;
+  }
+
+  if (data.session) {
+    currentUser = data.user;
+    await refreshSession();
+    message('authMsg', 'حساب جوړ شو او ننوتل هم وشول.');
+  } else {
+    message('authMsg', 'حساب جوړ شو. خپل برېښنالیک تایید کړئ، بیا ننوتل وکړئ.');
+  }
 }
 document.getElementById('applyForm').addEventListener('submit',async e=>{
   e.preventDefault();
