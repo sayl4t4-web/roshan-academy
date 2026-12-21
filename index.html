@@ -225,7 +225,7 @@ async function loadAdmin(){
   if(currentProfile?.role!=='admin'){box.textContent='دا برخه یوازې د ادارې مدیر ته اجازه لري.';return}
   const {data:apps,error}=await sb.from('enrollments').select('*').order('created_at',{ascending:false});
   if(error){box.textContent='ستونزه: '+error.message;return}
-  const {data:profiles}=await sb.from('profiles').select('id,full_name,email,phone');
+  const {data:profiles}=await sb.from('profiles').select('id,full_name,phone');
   const profileMap=new Map((profiles||[]).map(p=>[p.id,p]));
   const courseMap=new Map(allCourses.map(c=>[String(c.id),courseName(c)]));
   let out='<p><b>د غوښتنلیکونو مدیریت</b></p><button class="secondary" onclick="logout()">له حسابه وتل</button>';
