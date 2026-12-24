@@ -70,6 +70,11 @@
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
           <button type="submit">ننوتل</button><button type="button" class="secondary" onclick="signUp()">نوی حساب جوړول</button>
         </div>
+        <div style="margin-top:15px;text-align:center">
+  <button type="button" class="secondary" onclick="forgotPassword()">
+    پټنوم مو هېر شوی؟
+  </button>
+</div>
       </form>
       <div id="authMsg" class="status hidden"></div>
       <div id="resetPasswordBox" class="card hidden">
@@ -79,7 +84,6 @@
   <label>پټنوم بیا ولیکه</label>
   <input id="confirmPassword" type="password" minlength="6" placeholder="پټنوم تایید کړه">
   <button type="button" onclick="updatePassword()">پټنوم ثبتول</button>
-    </div>
     </div>
   </section>
 
