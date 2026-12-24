@@ -284,6 +284,69 @@ sb.auth.onAuthStateChange((_event,session)=>{
   currentUser=session?.user||null;
   setTimeout(()=>refreshSession(),0);
 });
+  
+// د هېر شوي پټنوم لینک لېږل
+async function forgotPassword(){
+  const email = document.getElementById('authEmail').value.trim();
+  const msg = document.getElementById('authMsg');
+
+  if(!email){
+    msg.textContent = 'لومړی خپل برېښنالیک ولیکئ.';
+    msg.classList.remove('hidden');
+    return;
+  }
+
+  const {error} = await sb.auth.resetPasswordForEmail(email,{
+    redirectTo: window.location.origin + window.location.pathname
+  });
+
+  msg.textContent = error
+    ? 'ستونزه: ' + error.message
+    : 'د پټنوم د بدلولو لینک مو برېښنالیک ته ولېږل شو. خپل ایمیل وګورئ.';
+
+  msg.classList.remove('hidden');
+}
+
+// د بیا تنظیم لینک له پرانیستلو وروسته د نوي پټنوم بکس ښکاره کول
+sb.auth.onAuthStateChange((event, session)=>{
+  if(event === 'PASSWORD_RECOVERY' && session){
+    document.getElementById('resetPasswordBox').classList.remove('hidden');
+    document.getElementById('authForm').classList.add('hidden');
+  }
+});
+
+// نوی پټنوم ثبتول
+async function updatePassword(){
+  const password = document.getElementById('newPassword').value;
+  const confirm = document.getElementById('confirmPassword').value;
+  const msg = document.getElementById('authMsg');
+
+  if(password.length < 6){
+    msg.textContent = 'پټنوم باید لږ تر لږه ۶ توري ولري.';
+    msg.classList.remove('hidden');
+    return;
+  }
+
+  if(password !== confirm){
+    msg.textContent = 'دواړه پټنومونه یو شان نه دي.';
+    msg.classList.remove('hidden');
+    return;
+  }
+
+  const {error} = await sb.auth.updateUser({password});
+
+  msg.textContent = error
+    ? 'ستونزه: ' + error.message
+    : 'ستاسو نوی پټنوم په بریالیتوب ثبت شو. اوس ننوتلی شئ.';
+
+  msg.classList.remove('hidden');
+
+  if(!error){
+    document.getElementById('resetPasswordBox').classList.add('hidden');
+    document.getElementById('authForm').classList.remove('hidden');
+  }
+}
+
 (async()=>{await loadCourses();await refreshSession()})();
 </script>
   <a href="https://wa.me/93774514590"
