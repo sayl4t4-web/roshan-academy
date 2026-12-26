@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "name": "Roshan Academy | روښانه اکاډمۍ",
+  "short_name": "Roshan Academy",
+  "description": "Learn · Share · Teach · Grow",
+  "lang": "ps-AF",
+  "dir": "rtl",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f8f6",
+  "theme_color": "#075b45",
+  "icons": [
+    {
+      "src": "/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
