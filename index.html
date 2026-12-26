@@ -115,6 +115,32 @@
     <div id="adminArea" class="card">یوازې د ادارې حساب ته د لاسرسي اجازه شته.</div>
   </section>
 
+  
+<section id="community" class="page hidden">
+  <h2>د روښانه اکاډمۍ تعلیمي ټولنه</h2>
+  <p class="muted">
+    زده کړه، خپل معلومات شریک کړه او له نورو سره پرمختګ وکړه.
+  </p>
+
+  <div class="card">
+    <h3>نوی تعلیمي پوسټ</h3>
+    <textarea
+      id="newPostContent"
+      maxlength="10000"
+      placeholder="خپل تعلیمي مطلب دلته ولیکئ..."
+    ></textarea>
+    <button onclick="createPost()" style="margin-top:12px">
+      پوسټ د تایید لپاره ولېږئ
+    </button>
+    <div id="postMessage" class="status hidden"></div>
+  </div>
+
+  <h3>تایید شوي تعلیمي پوسټونه</h3>
+  <div id="communityFeed">
+    <div class="card">پوسټونه لوډ کېږي...</div>
+  </div>
+</section>
+
   <section id="contact" class="page hidden">
     <h2>اړیکه</h2>
     <div class="card">
