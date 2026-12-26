@@ -359,5 +359,13 @@ async function updatePassword(){
    style="position:fixed;bottom:22px;left:18px;z-index:9999;background:#25D366;color:white;padding:14px 20px;border-radius:50px;text-decoration:none;font-weight:bold;box-shadow:0 4px 15px rgba(0,0,0,.25);">
    <span>WhatsApp اړیکه</span>
 </a>
+ <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/service-worker.js")
+      .catch(error => console.error("Service Worker Error:", error));
+  });
+}
+</script>
 </body>
 </html>
