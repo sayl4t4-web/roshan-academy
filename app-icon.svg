@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="100" fill="#075b45"/>
+  <circle cx="256" cy="240" r="175" fill="#0b7658" stroke="#d5a83b" stroke-width="12"/>
+  <path d="M145 160 Q205 135 256 175 Q307 135 367 160 V325 Q307 300 256 340 Q205 300 145 325 Z" fill="none" stroke="white" stroke-width="17" stroke-linejoin="round"/>
+  <path d="M256 175 V340" stroke="#d5a83b" stroke-width="13"/>
+  <text x="256" y="420" text-anchor="middle" font-family="Arial" font-size="52" font-weight="bold" fill="white">RA</text>
+</svg>
