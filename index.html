@@ -203,13 +203,30 @@ function showPage(id){
   }
 
   for(const p of posts || []){
-    html += `
-      <div class="card">
-        <p>${escapeHtml(p.content)}</p>
-        <small>${new Date(p.created_at).toLocaleString()}</small>
+  const {count:likesCount} = await sb
+    .from('post_likes')
+    .select('*',{count:'exact',head:true})
+    .eq('post_id',p.id);
+
+  const {data:myLike} = await sb
+    .from('post_likes')
+    .select('id')
+    .eq('post_id',p.id)
+    .eq('user_id',currentUser.id)
+    .maybeSingle();
+
+  html += `
+    <div class="card">
+      <p>${escapeHtml(p.content)}</p>
+      <small>${new Date(p.created_at).toLocaleString()}</small>
+      <div style="margin-top:12px">
+        <button onclick="toggleLike('${p.id}')">
+          ${myLike ? '❤️ لایک شوی' : '🤍 لایک'} (${likesCount || 0})
+        </button>
       </div>
-    `;
-  }
+    </div>
+  `;
+}
 
   if(currentProfile?.role === 'admin'){
     const {data:pending,error:pendingError} = await sb
@@ -273,12 +290,50 @@ async function createPost(){
   message('postMessage','پوسټ مو ولېږل شو. د مدیر تایید ته انتظار وکړئ.');
   await loadCommunity();
 }
-
-async function reviewPost(id,status){
-  if(currentProfile?.role !== 'admin'){
-    alert('دا اجازه یوازې مدیر لري.');
+async function toggleLike(postId){
+  if(!currentUser){
+    alert('لومړی خپل حساب ته ننوځئ.');
     return;
   }
+
+  const {data:existing,error:checkError} = await sb
+    .from('post_likes')
+    .select('id')
+    .eq('post_id',postId)
+    .eq('user_id',currentUser.id)
+    .maybeSingle();
+
+  if(checkError){
+    alert('ستونزه: '+checkError.message);
+    return;
+  }
+
+  if(existing){
+    const {error} = await sb
+      .from('post_likes')
+      .delete()
+      .eq('id',existing.id);
+
+    if(error){
+      alert('لایک لرې نه شو: '+error.message);
+      return;
+    }
+  }else{
+    const {error} = await sb
+      .from('post_likes')
+      .insert({
+        post_id:postId,
+        user_id:currentUser.id
+      });
+
+    if(error){
+      alert('لایک ثبت نه شو: '+error.message);
+      return;
+    }
+  }
+
+  await loadCommunity();
+}
 
   const {error} = await sb
     .from('posts')
