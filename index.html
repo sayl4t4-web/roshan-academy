@@ -173,6 +173,7 @@ function showPage(id){
   if(id==='student') loadStudent();
   if(id==='admin') loadAdmin();
   if(id==='apply') updateApplyForm();
+  if(id==='community') loadCommunity();
 }
 function message(id,text,error=false){
   const el=document.getElementById(id); el.textContent=text;
