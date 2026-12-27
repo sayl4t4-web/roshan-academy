@@ -175,6 +175,124 @@ function showPage(id){
   if(id==='apply') updateApplyForm();
   if(id==='community') loadCommunity();
 }
+  async function loadCommunity(){
+  const box = document.getElementById('communityFeed');
+
+  if(!currentUser){
+    box.innerHTML = '<div class="card">د ټولنې د لیدلو لپاره لومړی خپل حساب ته ننوځئ.</div>';
+    return;
+  }
+
+  box.innerHTML = '<div class="card">پوسټونه لوډ کېږي...</div>';
+
+  const {data:posts,error} = await sb
+    .from('posts')
+    .select('*')
+    .eq('status','approved')
+    .order('created_at',{ascending:false});
+
+  if(error){
+    box.innerHTML = '<div class="card">ستونزه: '+escapeHtml(error.message)+'</div>';
+    return;
+  }
+
+  let html = '';
+
+  if(!posts?.length){
+    html += '<div class="card">تر اوسه تایید شوی پوسټ نشته.</div>';
+  }
+
+  for(const p of posts || []){
+    html += `
+      <div class="card">
+        <p>${escapeHtml(p.content)}</p>
+        <small>${new Date(p.created_at).toLocaleString()}</small>
+      </div>
+    `;
+  }
+
+  if(currentProfile?.role === 'admin'){
+    const {data:pending,error:pendingError} = await sb
+      .from('posts')
+      .select('*')
+      .eq('status','pending')
+      .order('created_at',{ascending:false});
+
+    html += '<h3>د تایید په تمه پوسټونه</h3>';
+
+    if(pendingError){
+      html += '<div class="card">ستونزه: '+escapeHtml(pendingError.message)+'</div>';
+    }else if(!pending?.length){
+      html += '<div class="card">د تایید لپاره پوسټ نشته.</div>';
+    }else{
+      for(const p of pending || []){
+        html += `
+          <div class="card">
+            <p>${escapeHtml(p.content)}</p>
+            <button onclick="reviewPost('${escapeHtml(p.id)}','approved')">منظورول</button>
+            <button class="secondary" onclick="reviewPost('${escapeHtml(p.id)}','rejected')">ردول</button>
+          </div>
+        `;
+      }
+    }
+  }
+
+  box.innerHTML = html;
+}
+
+async function createPost(){
+  const content = document.getElementById('newPostContent').value.trim();
+
+  if(!currentUser){
+    message('postMessage','لومړی خپل حساب ته ننوځئ.',true);
+    return;
+  }
+
+  if(!['student','teacher','admin'].includes(currentProfile?.role)){
+    message('postMessage','ستاسو حساب ته د پوسټ اجازه نشته.',true);
+    return;
+  }
+
+  if(!content){
+    message('postMessage','لومړی خپل پوسټ ولیکئ.',true);
+    return;
+  }
+
+  const {error} = await sb.from('posts').insert({
+    author_id: currentUser.id,
+    content: content,
+    status: 'pending'
+  });
+
+  if(error){
+    message('postMessage','پوسټ ونه لېږل شو: '+error.message,true);
+    return;
+  }
+
+  document.getElementById('newPostContent').value = '';
+  message('postMessage','پوسټ مو ولېږل شو. د مدیر تایید ته انتظار وکړئ.');
+  await loadCommunity();
+}
+
+async function reviewPost(id,status){
+  if(currentProfile?.role !== 'admin'){
+    alert('دا اجازه یوازې مدیر لري.');
+    return;
+  }
+
+  const {error} = await sb
+    .from('posts')
+    .update({status:status})
+    .eq('id',id);
+
+  if(error){
+    alert('بدلون ونه شو: '+error.message);
+    return;
+  }
+
+  await loadCommunity();
+  alert(status === 'approved' ? 'پوسټ منظور شو.' : 'پوسټ رد شو.');
+}
 function message(id,text,error=false){
   const el=document.getElementById(id); el.textContent=text;
   el.classList.remove('hidden'); el.classList.toggle('error',error);
