@@ -1,359 +1,515 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ps" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>روښانه اکاډمي | Roshan Academy</title>
-  <meta name="description" content="روښانه اکاډمي - د زده کړې آنلاین مرکز">
-  <style>
-    :root{--green:#075b45;--green2:#0b7658;--gold:#d5a83b;--ink:#19332b;--muted:#66756f;--bg:#f5f8f6;--line:#dce7e1;--white:#fff}
-    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.75}
-    header{background:linear-gradient(120deg,#064b3a,#0b7658);color:#fff;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-    .brand{font-size:23px;font-weight:800}.brand small{display:block;font-size:12px;font-weight:400;opacity:.85}
-    nav{display:flex;gap:8px;flex-wrap:wrap;padding:12px 5%;background:#fff;border-bottom:1px solid var(--line)}
-    button,.btn{border:0;border-radius:9px;padding:10px 16px;background:var(--green);color:white;cursor:pointer;font:inherit}
-    button:hover,.btn:hover{background:var(--green2)}button.secondary{background:#e8f1ec;color:var(--green)}button.gold{background:var(--gold);color:#1e2b24}
-    nav button{background:#eef5f1;color:var(--green);padding:7px 12px;font-size:14px}
-    main{max-width:1100px;margin:26px auto;padding:0 16px}.hero{background:linear-gradient(120deg,#e4f2eb,#fff);border:1px solid var(--line);border-radius:18px;padding:35px 25px;margin-bottom:22px}
-    h1{font-size:clamp(27px,5vw,43px);margin:0 0 8px;color:var(--green)}h2{color:var(--green);margin-top:0}
-    .muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-    .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
-    .course{border-top:4px solid var(--gold)}.course h3{margin:0 0 5px;color:var(--green)}
-    label{display:block;font-weight:700;margin:10px 0 4px}input,select,textarea{width:100%;padding:11px;border:1px solid #cbd9d1;border-radius:8px;font:inherit;background:#fff}
-    textarea{min-height:80px}form{max-width:600px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-    .hidden{display:none!important}.status{padding:10px;border-radius:8px;background:#edf5ef;margin:12px 0}.error{background:#fff0ed;color:#9b2c1e}
-    .item{border:1px solid var(--line);border-radius:10px;padding:12px;margin:9px 0;background:#fff}.item p{margin:4px 0}
-    footer{text-align:center;padding:25px;color:var(--muted)}.pill{display:inline-block;background:#e8f1ec;color:var(--green);border-radius:30px;padding:3px 10px;font-size:12px}
-    @media(max-width:600px){.row{grid-template-columns:1fr}header{align-items:flex-start}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>روښانه اکاډمي | Roshan Academy</title>
+<meta name="description" content="روښانه اکاډمي - د زده کړې آنلاین مرکز">
+<style>
+:root{--green:#075b45;--green2:#0b7658;--gold:#d5a83b;--ink:#19332b;--muted:#66756f;--bg:#f5f8f6;--line:#dce7e1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.75}
+header{background:linear-gradient(120deg,#064b3a,#0b7658);color:#fff;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{font-size:23px;font-weight:800}
+.brand small{display:block;font-size:12px;font-weight:400;opacity:.85}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:12px 5%;background:#fff;border-bottom:1px solid var(--line)}
+button,.btn{border:0;border-radius:9px;padding:10px 16px;background:var(--green);color:white;cursor:pointer;font:inherit}
+button:hover,.btn:hover{background:var(--green2)}
+button.secondary{background:#e8f1ec;color:var(--green)}
+button.gold{background:var(--gold);color:#1e2b24}
+button.danger{background:#a83225}
+nav button{background:#eef5f1;color:var(--green);padding:7px 12px;font-size:14px}
+main{max-width:1100px;margin:26px auto;padding:0 16px}
+.hero{background:linear-gradient(120deg,#e4f2eb,#fff);border:1px solid var(--line);border-radius:18px;padding:35px 25px;margin-bottom:22px}
+h1{font-size:clamp(27px,5vw,43px);margin:0 0 8px;color:var(--green)}
+h2{color:var(--green);margin-top:0}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.course{border-top:4px solid var(--gold)}
+.course h3{margin:0 0 5px;color:var(--green)}
+label{display:block;font-weight:700;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd9d1;border-radius:8px;font:inherit;background:#fff}
+textarea{min-height:80px}
+form{max-width:600px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hidden{display:none!important}
+.status{padding:10px;border-radius:8px;background:#edf5ef;margin:12px 0}
+.error{background:#fff0ed;color:#9b2c1e}
+.item{border:1px solid var(--line);border-radius:10px;padding:12px;margin:9px 0;background:#fff}
+.item p{margin:4px 0}
+footer{text-align:center;padding:25px;color:var(--muted)}
+.pill{display:inline-block;background:#e8f1ec;color:var(--green);border-radius:30px;padding:3px 10px;font-size:12px}
+@media(max-width:600px){.row{grid-template-columns:1fr}header{align-items:flex-start}}
+</style>
 </head>
 <body>
+
 <header>
-  <div class="brand">روښانه اکاډمي <small>Roshan Academy · د پوهې او پرمختګ مرکز</small></div>
-  <div><button class="gold" onclick="showPage('auth')">ننوتل / ثبت‌نام</button></div>
+<div class="brand">روښانه اکاډمي
+<small>Roshan Academy · د پوهې او پرمختګ مرکز</small></div>
+<div><button class="gold" onclick="showPage('auth')">ننوتل / ثبت‌نام</button></div>
 </header>
+
 <nav>
-  <button onclick="showPage('home')">کورپاڼه</button>
-  <button onclick="showPage('courses')">زموږ کورسونه</button>
-  <button onclick="showPage('apply')">کورس ته غوښتنلیک</button>
-  <button onclick="showPage('student')">زده‌کوونکی</button>
-  <button onclick="showPage('admin')">اداره</button>
-  <button onclick="showPage('contact')">اړیکه</button>
+<button onclick="showPage('home')">کورپاڼه</button>
+<button onclick="showPage('courses')">زموږ کورسونه</button>
+<button onclick="showPage('apply')">کورس ته غوښتنلیک</button>
+<button onclick="showPage('student')">زده‌کوونکی</button>
+<button onclick="showPage('admin')">اداره</button>
+<button onclick="showPage('contact')">اړیکه</button>
 </nav>
+
 <main>
-  <section id="home" class="page">
-    <div class="hero">
-      <h1>زده کړه، پرمختګ وکړه، روښانه راتلونکی جوړ کړه</h1>
-      <p>روښانه اکاډمي د پښتو او انګلیسي ژبو له لارې د باکیفیته زده کړو لپاره ستاسو ملګرې ده.</p>
-      <button onclick="showPage('courses')">کورسونه وګورئ</button>
-      <button class="secondary" onclick="showPage('apply')">غوښتنلیک ورکړئ</button>
-    </div>
-    <div class="grid">
-      <div class="card"><h3>۷ تعلیمي څانګې</h3><p class="muted">د بېلابېلو مهارتونو او مضمونونو زده کړه.</p></div>
-      <div class="card"><h3>منظم تعلیمي بهیر</h3><p class="muted">د غوښتنلیک، تایید او درسونو لپاره یو منظم سیستم.</p></div>
-      <div class="card"><h3>د زده‌کوونکي حساب</h3><p class="muted">خپل غوښتنلیکونه او منظور شوي درسونه وګورئ.</p></div>
-    </div>
-  </section>
 
-  <section id="courses" class="page hidden">
-    <h2>زموږ کورسونه</h2><p class="muted">د کورس د غوښتنلیک لپاره خپل حساب ته ننوځئ.</p>
-    <div id="courseList" class="grid"><div class="card">کورسونه لوډ کېږي...</div></div>
-  </section>
-
-  <section id="auth" class="page hidden">
-    <h2>حساب ته ننوتل یا نوی حساب جوړول</h2>
-    <div class="card">
-      <form id="authForm">
-        <label>بشپړ نوم (یوازې د نوي حساب لپاره)</label><input id="authName" autocomplete="name" placeholder="ستاسو نوم">
-        <label>برېښنالیک</label><input id="authEmail" type="email" required autocomplete="email" placeholder="name@example.com">
-        <label>پټنوم</label><input id="authPassword" type="password" minlength="6" required autocomplete="current-password" placeholder="لږ تر لږه ۶ توري">
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
-          <button type="submit">ننوتل</button><button type="button" class="secondary" onclick="signUp()">نوی حساب جوړول</button>
-        </div>
-        <div style="margin-top:15px;text-align:center">
-  <button type="button" class="secondary" onclick="forgotPassword()">
-    پټنوم مو هېر شوی؟
-  </button>
+<section id="home" class="page">
+<div class="hero">
+<h1>زده کړه، پرمختګ وکړه، روښانه راتلونکی جوړ کړه</h1>
+<p>روښانه اکاډمي د پښتو او انګلیسي ژبو له لارې د باکیفیته زده کړو لپاره ستاسو ملګرې ده.</p>
+<button onclick="showPage('courses')">کورسونه وګورئ</button>
+<button class="secondary" onclick="showPage('apply')">غوښتنلیک ورکړئ</button>
 </div>
-      </form>
-      <div id="authMsg" class="status hidden"></div>
-      <div id="resetPasswordBox" class="card hidden">
-  <h3>نوی پټنوم جوړول</h3>
-  <label>نوی پټنوم</label>
-  <input id="newPassword" type="password" minlength="6" placeholder="نوی پټنوم">
-  <label>پټنوم بیا ولیکه</label>
-  <input id="confirmPassword" type="password" minlength="6" placeholder="پټنوم تایید کړه">
-  <button type="button" onclick="updatePassword()">پټنوم ثبتول</button>
-    </div>
-  </section>
+<div class="grid">
+<div class="card"><h3>۷ تعلیمي څانګې</h3><p class="muted">د بېلابېلو مهارتونو او مضمونونو زده کړه.</p></div>
+<div class="card"><h3>منظم تعلیمي بهیر</h3><p class="muted">د غوښتنلیک، تایید او درسونو لپاره یو منظم سیستم.</p></div>
+<div class="card"><h3>د زده‌کوونکي حساب</h3><p class="muted">خپل غوښتنلیکونه او منظور شوي درسونه وګورئ.</p></div>
+</div>
+</section>
 
-  <section id="apply" class="page hidden">
-    <h2>کورس ته غوښتنلیک</h2>
-    <div class="card">
-      <p id="applyNeedLogin" class="muted">د غوښتنلیک لپاره لومړی خپل حساب ته ننوځئ.</p>
-      <form id="applyForm" class="hidden">
-        <label>کورس</label><select id="applyCourse" required></select>
-        <label>د غوښتنلیک یادښت (اختیاري)</label><textarea id="applyNote" placeholder="که کومه ځانګړې یادونه لرئ..."></textarea>
-        <button type="submit" style="margin-top:12px">غوښتنلیک ولېږئ</button>
-      </form>
-      <div id="applyMsg" class="status hidden"></div>
-    </div>
-  </section>
+<section id="courses" class="page hidden">
+<h2>زموږ کورسونه</h2>
+<p class="muted">د کورس د غوښتنلیک لپاره خپل حساب ته ننوځئ.</p>
+<div id="courseList" class="grid"><div class="card">کورسونه لوډ کېږي...</div></div>
+</section>
 
-  <section id="student" class="page hidden">
-    <h2>زما زده‌کړې</h2>
-    <div id="studentArea" class="card">د زده‌کوونکي معلوماتو لپاره ننوتل اړین دي.</div>
-  </section>
+<section id="auth" class="page hidden">
+<h2>حساب ته ننوتل یا نوی حساب جوړول</h2>
+<div class="card">
+<form id="authForm">
+<label>بشپړ نوم (یوازې د نوي حساب لپاره)</label>
+<input id="authName" autocomplete="name" placeholder="ستاسو نوم">
+<label>برېښنالیک</label>
+<input id="authEmail" type="email" required autocomplete="email" placeholder="name@example.com">
+<label>پټنوم</label>
+<input id="authPassword" type="password" minlength="6" required autocomplete="current-password" placeholder="لږ تر لږه ۶ توري">
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+<button type="submit">ننوتل</button>
+<button type="button" class="secondary" onclick="signUp()">نوی حساب جوړول</button>
+</div>
+<div style="margin-top:15px;text-align:center">
+<button type="button" class="secondary" onclick="forgotPassword()">پټنوم مو هېر شوی؟</button>
+</div>
+</form>
+<div id="authMsg" class="status hidden"></div>
+<div id="resetPasswordBox" class="card hidden">
+<h3>نوی پټنوم جوړول</h3>
+<label>نوی پټنوم</label>
+<input id="newPassword" type="password" minlength="6">
+<label>پټنوم بیا ولیکه</label>
+<input id="confirmPassword" type="password" minlength="6">
+<button type="button" onclick="updatePassword()">پټنوم ثبتول</button>
+</div>
+</div>
+</section>
 
-  <section id="admin" class="page hidden">
-    <h2>د ادارې مدیریت</h2>
-    <div id="adminArea" class="card">یوازې د ادارې حساب ته د لاسرسي اجازه شته.</div>
-  </section>
+<section id="apply" class="page hidden">
+<h2>کورس ته غوښتنلیک</h2>
+<div class="card">
+<p id="applyNeedLogin" class="muted">د غوښتنلیک لپاره لومړی خپل حساب ته ننوځئ.</p>
+<form id="applyForm" class="hidden">
+<label>کورس</label>
+<select id="applyCourse" required></select>
+<label>د غوښتنلیک یادښت (اختیاري)</label>
+<textarea id="applyNote" placeholder="که کومه ځانګړې یادونه لرئ..."></textarea>
+<button type="submit" style="margin-top:12px">غوښتنلیک ولېږئ</button>
+</form>
+<div id="applyMsg" class="status hidden"></div>
+</div>
+</section>
 
-  <section id="contact" class="page hidden">
-    <h2>اړیکه</h2>
-    <div class="card">
-      <p><b>د ادارې مسؤل:</b> لقمان سائل</p>
-      <p><b>برېښنالیک:</b> sayl4t4@icloud.com</p>
-      <p><b>ټیلیفون:</b> +93 774 514 590</p>
-    </div>
-  </section>
+<section id="student" class="page hidden">
+<h2>زما زده‌کړې</h2>
+<div id="studentArea" class="card">د زده‌کوونکي معلوماتو لپاره ننوتل اړین دي.</div>
+</section>
+
+<section id="admin" class="page hidden">
+<h2>د ادارې مدیریت</h2>
+<div id="adminArea" class="card">یوازې د ادارې حساب ته د لاسرسي اجازه شته.</div>
+</section>
+
+<section id="contact" class="page hidden">
+<h2>اړیکه</h2>
+<div class="card">
+<p><b>د ادارې مسؤل:</b> لقمان سائل</p>
+<p><b>برېښنالیک:</b> sayl4t4@icloud.com</p>
+<p><b>ټیلیفون:</b> +93 774 514 590</p>
+</div>
+</section>
+
 </main>
+
 <footer>© روښانه اکاډمي · Roshan Academy</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-/*
-  د تنظیم مهم ځای:
-  د SUPABASE_PUBLISHABLE_KEY پر ځای د خپل Supabase د Publishable key ارزښت ولیکئ.
-  هېڅکله service_role یا secret key دلته مه ږدئ.
-*/
+// د خپل موجود Publishable Key ارزښت دلته ولیکئ.
 const SUPABASE_URL = "https://tdtnujlxkydpobgdkdgc.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_T8lk-LAhWJzRh4UdAUL8iw_m7fskY-g";
-const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-let currentUser = null;
-let currentProfile = null;
-let allCourses = [];
+const sb = window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+
+let currentUser=null;
+let currentProfile=null;
+let allCourses=[];
+
+function escapeHtml(v){
+return String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+
+function message(id,text,error=false){
+const el=document.getElementById(id);
+el.textContent=text;
+el.classList.remove('hidden');
+el.classList.toggle('error',error);
+}
+
+function courseName(c){
+return c.name||c.title||c.course_name||c.name_ps||('کورس #'+c.id);
+}
+
+function courseDescription(c){
+return c.description||c.details||c.description_ps||'د دې کورس په اړه نور معلومات به وروسته ورزیات شي.';
+}
 
 function showPage(id){
-  document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
-  document.getElementById(id).classList.remove('hidden');
-  if(id==='student') loadStudent();
-  if(id==='admin') loadAdmin();
-  if(id==='apply') updateApplyForm();
+document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+if(id==='student')loadStudent();
+if(id==='admin')loadAdmin();
+if(id==='apply')updateApplyForm();
 }
-function message(id,text,error=false){
-  const el=document.getElementById(id); el.textContent=text;
-  el.classList.remove('hidden'); el.classList.toggle('error',error);
-}
-function courseName(c){return c.name || c.title || c.course_name || c.name_ps || ('کورس #'+c.id)}
-function courseDescription(c){return c.description || c.details || c.description_ps || 'د دې کورس په اړه نور معلومات به وروسته ورزیات شي.'}
 
 async function loadCourses(){
-  const box=document.getElementById('courseList');
-  const {data,error}=await sb.from('courses').select('*').order('id');
-  if(error){box.innerHTML='<div class="card">د کورسونو لوډولو ستونزه: '+escapeHtml(error.message)+'</div>';return}
-  allCourses=data||[];
-  if(!allCourses.length){box.innerHTML='<div class="card">اوس مهال کورسونه نشته.</div>';return}
-  box.innerHTML=allCourses.map(c=>`<div class="card course"><h3>${escapeHtml(courseName(c))}</h3><p>${escapeHtml(courseDescription(c))}</p><button onclick="chooseCourse(${Number(c.id)})">غوښتنلیک ورکړئ</button></div>`).join('');
-  fillCourseSelect();
+const box=document.getElementById('courseList');
+const {data,error}=await sb.from('courses').select('*').order('id');
+if(error){box.textContent='د کورسونو لوډولو ستونزه: '+error.message;return;}
+allCourses=data||[];
+if(!allCourses.length){box.textContent='اوس مهال کورسونه نشته.';return;}
+box.innerHTML=allCourses.map(c=>`
+<div class="card course">
+<h3>${escapeHtml(courseName(c))}</h3>
+<p>${escapeHtml(courseDescription(c))}</p>
+<button onclick="chooseCourse(${Number(c.id)})">غوښتنلیک ورکړئ</button>
+</div>`).join('');
+fillCourseSelect();
 }
+
 function fillCourseSelect(){
-  const sel=document.getElementById('applyCourse');
-  sel.innerHTML=allCourses.map(c=>`<option value="${Number(c.id)}">${escapeHtml(courseName(c))}</option>`).join('');
+document.getElementById('applyCourse').innerHTML=allCourses.map(c=>
+`<option value="${Number(c.id)}">${escapeHtml(courseName(c))}</option>`).join('');
 }
-function chooseCourse(id){showPage('apply');document.getElementById('applyCourse').value=String(id)}
-function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+
+function chooseCourse(id){
+showPage('apply');
+document.getElementById('applyCourse').value=String(id);
+}
 
 async function refreshSession(){
-  const {data}=await sb.auth.getSession();
-  currentUser=data.session?.user||null;
-  currentProfile=null;
-  if(currentUser){
-    const {data:p}=await sb.from('profiles').select('*').eq('id',currentUser.id).maybeSingle();
-    currentProfile=p||null;
-  }
-  updateApplyForm();
+const {data}=await sb.auth.getSession();
+currentUser=data.session?.user||null;
+currentProfile=null;
+if(currentUser){
+const {data:p}=await sb.from('profiles').select('*').eq('id',currentUser.id).maybeSingle();
+currentProfile=p||null;
 }
+updateApplyForm();
+}
+
 function updateApplyForm(){
-  const form=document.getElementById('applyForm'), hint=document.getElementById('applyNeedLogin');
-  if(currentUser){form.classList.remove('hidden');hint.textContent='غوښتنلیک به د ادارې له تایید وروسته فعال شي.'}
-  else{form.classList.add('hidden');hint.textContent='د غوښتنلیک لپاره لومړی خپل حساب ته ننوځئ.'}
+const form=document.getElementById('applyForm');
+const hint=document.getElementById('applyNeedLogin');
+if(currentUser){
+form.classList.remove('hidden');
+hint.textContent='غوښتنلیک به د ادارې له تایید وروسته فعال شي.';
+}else{
+form.classList.add('hidden');
+hint.textContent='د غوښتنلیک لپاره لومړی خپل حساب ته ننوځئ.';
 }
+}
+
 document.getElementById('authForm').addEventListener('submit',async e=>{
-  e.preventDefault();
-  const email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value;
-  const {data,error}=await sb.auth.signInWithPassword({email,password});
-  if(error){message('authMsg',error.message,true);return}
-  currentUser=data.user; await refreshSession();
-  message('authMsg','په بریالیتوب ننوتل وشول.');
+e.preventDefault();
+const email=document.getElementById('authEmail').value.trim();
+const password=document.getElementById('authPassword').value;
+const {data,error}=await sb.auth.signInWithPassword({email,password});
+if(error){message('authMsg',error.message,true);return;}
+currentUser=data.user;
+await refreshSession();
+message('authMsg','په بریالیتوب ننوتل وشول.');
 });
+
 async function signUp(){
-  const name = document.getElementById('authName').value.trim();
-  const email = document.getElementById('authEmail').value.trim();
-  const password = document.getElementById('authPassword').value;
-
-  if (!name || !email || password.length < 6) {
-    message('authMsg', 'نوم، سم برېښنالیک او لږ تر لږه ۶ توري پټنوم ولیکئ.', true);
-    return;
-  }
-
-  const { data, error } = await sb.auth.signUp({
-    email,
-    password,
-    options: {
-      data: { full_name: name }
-    }
-  });
-
-  if (error) {
-    message('authMsg', error.message, true);
-    return;
-  }
-
-  if (data.session) {
-    currentUser = data.user;
-    await refreshSession();
-    message('authMsg', 'حساب جوړ شو او ننوتل هم وشول.');
-  } else {
-    message('authMsg', 'حساب جوړ شو. خپل برېښنالیک تایید کړئ، بیا ننوتل وکړئ.');
-  }
+const name=document.getElementById('authName').value.trim();
+const email=document.getElementById('authEmail').value.trim();
+const password=document.getElementById('authPassword').value;
+if(!name||!email||password.length<6){
+message('authMsg','نوم، سم برېښنالیک او لږ تر لږه ۶ توري پټنوم ولیکئ.',true);
+return;
 }
+const {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name:name}}});
+if(error){message('authMsg',error.message,true);return;}
+if(data.session){
+currentUser=data.user;
+await refreshSession();
+message('authMsg','حساب جوړ شو او ننوتل هم وشول.');
+}else{
+message('authMsg','حساب جوړ شو. خپل برېښنالیک تایید کړئ، بیا ننوتل وکړئ.');
+}
+}
+
 document.getElementById('applyForm').addEventListener('submit',async e=>{
-  e.preventDefault();
-  if(!currentUser){message('applyMsg','لومړی ننوتل وکړئ.',true);return}
-  const courseId=Number(document.getElementById('applyCourse').value);
-  const note=document.getElementById('applyNote').value.trim();
-  const {error}=await sb.from('enrollments').insert({student_id:currentUser.id,course_id:courseId,status:'pending',application_note:note,applied_at:new Date().toISOString()});
-  if(error){message('applyMsg',error.code==='23505'?'تاسو مخکې دې کورس ته غوښتنلیک ورکړی دی.':error.message,true);return}
-  document.getElementById('applyNote').value='';
-  message('applyMsg','ستاسو غوښتنلیک ولېږل شو. د ادارې تر تایید پورې انتظار وکړئ.');
+e.preventDefault();
+if(!currentUser){message('applyMsg','لومړی ننوتل وکړئ.',true);return;}
+const courseId=Number(document.getElementById('applyCourse').value);
+const note=document.getElementById('applyNote').value.trim();
+const {error}=await sb.from('enrollments').insert({
+student_id:currentUser.id,
+course_id:courseId,
+status:'pending',
+application_note:note,
+applied_at:new Date().toISOString()
 });
+if(error){
+message('applyMsg',error.code==='23505'?'تاسو مخکې دې کورس ته غوښتنلیک ورکړی دی.':error.message,true);
+return;
+}
+document.getElementById('applyNote').value='';
+message('applyMsg','ستاسو غوښتنلیک ولېږل شو. د ادارې تر تایید پورې انتظار وکړئ.');
+});
+
 async function loadStudent(){
-  const box=document.getElementById('studentArea');
-  if(!currentUser){box.textContent='د زده‌کوونکي معلوماتو لپاره لومړی ننوتل وکړئ.';return}
-  const {data:apps,error}=await sb.from('enrollments').select('*').eq('student_id',currentUser.id).order('created_at',{ascending:false});
-  if(error){box.textContent='ستونزه: '+error.message;return}
-  const courseMap=new Map(allCourses.map(c=>[String(c.id),courseName(c)]));
-  let out=`<p><b>ښه راغلاست، ${escapeHtml(currentProfile?.full_name||currentUser.email)}</b></p><p><span class="pill">${escapeHtml(currentProfile?.role||'student')}</span></p>`;
-  out+=`<button class="secondary" onclick="logout()">له حسابه وتل</button><h3>زما غوښتنلیکونه</h3>`;
-  if(!apps?.length)out+='<p class="muted">تر اوسه مو غوښتنلیک نه دی ورکړی.</p>';
-  for(const a of apps||[]){
-    out+=`<div class="item"><b>${escapeHtml(courseMap.get(String(a.course_id))||('کورس #'+a.course_id))}</b><p>حالت: ${escapeHtml(a.status)}</p></div>`;
-    if(a.status==='approved'){
-      const {data:lessons,error:le}=await sb.from('lessons').select('*').eq('course_id',a.course_id).order('lesson_number');
-      if(le){out+=`<p class="muted">د درسونو لوډولو ستونزه: ${escapeHtml(le.message)}</p>`}
-      else if(lessons?.length){
-        out+='<h4>درسونه</h4>';
-        for(const l of lessons)out+=`<div class="item"><b>${escapeHtml(l.lesson_number||'')} ${escapeHtml(l.title||'درس')}</b><p>${escapeHtml(l.content||'')}</p>${l.video_url?`<p><a href="${escapeHtml(l.video_url)}" target="_blank" rel="noopener">ویډیو پرانیزئ</a></p>`:''}${l.attachment_url?`<p><a href="${escapeHtml(l.attachment_url)}" target="_blank" rel="noopener">ضمیمه پرانیزئ</a></p>`:''}</div>`;
-      }else out+='<p class="muted">د دې کورس درسونه لا نه دي پورته شوي.</p>';
-    }
-  }
-  box.innerHTML=out;
+const box=document.getElementById('studentArea');
+if(!currentUser){box.textContent='د زده‌کوونکي معلوماتو لپاره لومړی ننوتل وکړئ.';return;}
+const {data:apps,error}=await sb.from('enrollments').select('*').eq('student_id',currentUser.id).order('created_at',{ascending:false});
+if(error){box.textContent='ستونزه: '+error.message;return;}
+const courseMap=new Map(allCourses.map(c=>[String(c.id),courseName(c)]));
+let out=`<p><b>ښه راغلاست، ${escapeHtml(currentProfile?.full_name||currentUser.email)}</b></p>`;
+out+=`<p><span class="pill">${escapeHtml(currentProfile?.role||'student')}</span></p>`;
+out+=`<button class="secondary" onclick="logout()">له حسابه وتل</button><h3>زما غوښتنلیکونه</h3>`;
+if(!apps?.length)out+='<p class="muted">تر اوسه مو غوښتنلیک نه دی ورکړی.</p>';
+for(const a of apps||[]){
+out+=`<div class="item"><b>${escapeHtml(courseMap.get(String(a.course_id))||('کورس #'+a.course_id))}</b><p>حالت: ${escapeHtml(a.status)}</p></div>`;
+if(a.status==='approved'){
+const {data:lessons,error:le}=await sb.from('lessons').select('*').eq('course_id',a.course_id).order('lesson_number');
+if(le)out+=`<p class="muted">د درسونو لوډولو ستونزه: ${escapeHtml(le.message)}</p>`;
+else if(lessons?.length){
+out+='<h4>درسونه</h4>';
+for(const l of lessons){
+out+=`<div class="item"><b>${escapeHtml(l.lesson_number||'')} ${escapeHtml(l.title||'درس')}</b><p>${escapeHtml(l.content||'')}</p>`;
+if(l.video_url)out+=`<p><a href="${escapeHtml(l.video_url)}" target="_blank" rel="noopener">ویډیو پرانیزئ</a></p>`;
+if(l.attachment_url)out+=`<p><a href="${escapeHtml(l.attachment_url)}" target="_blank" rel="noopener">ضمیمه پرانیزئ</a></p>`;
+out+='</div>';
 }
+}else out+='<p class="muted">د دې کورس درسونه لا نه دي پورته شوي.</p>';
+}
+}
+box.innerHTML=out;
+}
+
 async function loadAdmin(){
-  const box=document.getElementById('adminArea');
-  if(!currentUser){box.textContent='د ادارې لپاره لومړی د مدیر حساب ته ننوځئ.';return}
-  if(currentProfile?.role!=='admin'){box.textContent='دا برخه یوازې د ادارې مدیر ته اجازه لري.';return}
-  const {data:apps,error}=await sb.from('enrollments').select('*').order('created_at',{ascending:false});
-  if(error){box.textContent='ستونزه: '+error.message;return}
-  const {data:profiles}=await sb.from('profiles').select('id,full_name,phone');
-  const profileMap=new Map((profiles||[]).map(p=>[p.id,p]));
-  const courseMap=new Map(allCourses.map(c=>[String(c.id),courseName(c)]));
-  let out='<p><b>د غوښتنلیکونو مدیریت</b></p><button class="secondary" onclick="logout()">له حسابه وتل</button>';
-  if(!apps?.length)out+='<p>اوس مهال غوښتنلیک نشته.</p>';
-  for(const a of apps||[]){
-    const p=profileMap.get(a.student_id)||{};
-    out+=`<div class="item"><b>${escapeHtml(p.full_name||'زده‌کوونکی')}</b><p>${escapeHtml(p.phone||'')}</p><p>کورس: ${escapeHtml(courseMap.get(String(a.course_id))||('#'+a.course_id))}</p><p>حالت: ${escapeHtml(a.status)}</p><p>یادښت: ${escapeHtml(a.application_note||'—')}</p>`;
-    if(a.status==='pending')out+=`<button onclick="setEnrollment(${Number(a.id)},'approved')">منظورول</button> <button class="secondary" onclick="setEnrollment(${Number(a.id)},'rejected')">ردول</button>`;
-    out+='</div>';
-  }
-  box.innerHTML=out;
+const box=document.getElementById('adminArea');
+if(!currentUser){box.textContent='د ادارې لپاره لومړی د مدیر حساب ته ننوځئ.';return;}
+if(currentProfile?.role!=='admin'){box.textContent='دا برخه یوازې د ادارې مدیر ته اجازه لري.';return;}
+
+const {data:apps,error}=await sb.from('enrollments').select('*').order('created_at',{ascending:false});
+if(error){box.textContent='ستونزه: '+error.message;return;}
+
+const {data:profiles, error:profileError}=await sb.from('profiles').select('id,full_name,phone,role');
+if(profileError){box.textContent='د حسابونو لوډولو ستونزه: '+profileError.message;return;}
+
+const profileMap=new Map((profiles||[]).map(p=>[p.id,p]));
+const courseMap=new Map(allCourses.map(c=>[String(c.id),courseName(c)]));
+
+let out='<p><b>د غوښتنلیکونو مدیریت</b></p>';
+out+='<button class="secondary" onclick="logout()">له حسابه وتل</button>';
+
+out+=`
+<div class="card">
+<h3>د استادانو مدیریت</h3>
+<p class="muted">لومړی استاد باید په ویب‌سایټ کې خپل عادي حساب جوړ کړی وي. بیا یې له دې ځایه استاد ټاکلی شئ.</p>
+<label>د استاد حساب انتخاب کړئ</label>
+<select id="teacherUserSelect">
+<option value="">د استاد حساب انتخاب کړئ</option>
+${(profiles||[]).filter(p=>p.role!=='admin').map(p=>
+`<option value="${p.id}">${escapeHtml(p.full_name||'بې نومه')} — ${escapeHtml(p.role||'')}</option>`
+).join('')}
+</select>
+<label>د استاد مضمون</label>
+<select id="teacherCourseSelect">
+<option value="">مضمون انتخاب کړئ</option>
+${allCourses.map(c=>`<option value="${Number(c.id)}">${escapeHtml(courseName(c))}</option>`).join('')}
+</select>
+<label><input type="checkbox" id="teacherOnline" style="width:auto"> آنلاین تدریس اجازه</label>
+<button type="button" onclick="assignTeacher()">استاد ثبت او مضمون ورته وټاکئ</button>
+<div id="teacherMessage" class="status hidden"></div>
+</div>
+<div class="card">
+<h3>ثبت شوي استادان</h3>
+<div id="teacherList">استادان لوډ کېږي...</div>
+</div>
+<h3>د زده‌کوونکو غوښتنلیکونه</h3>`;
+
+if(!apps?.length)out+='<p>اوس مهال غوښتنلیک نشته.</p>';
+for(const a of apps||[]){
+const p=profileMap.get(a.student_id)||{};
+out+=`<div class="item">
+<b>${escapeHtml(p.full_name||'زده‌کوونکی')}</b>
+<p>${escapeHtml(p.phone||'')}</p>
+<p>کورس: ${escapeHtml(courseMap.get(String(a.course_id))||('#'+a.course_id))}</p>
+<p>حالت: ${escapeHtml(a.status)}</p>
+<p>یادښت: ${escapeHtml(a.application_note||'—')}</p>`;
+if(a.status==='pending'){
+out+=`<button onclick="setEnrollment(${Number(a.id)},'approved')">منظورول</button>
+<button class="secondary" onclick="setEnrollment(${Number(a.id)},'rejected')">ردول</button>`;
 }
+out+='</div>';
+}
+box.innerHTML=out;
+await loadTeacherList();
+}
+
+async function assignTeacher(){
+if(currentProfile?.role!=='admin'){message('teacherMessage','یوازې مدیر دا کار کولای شي.',true);return;}
+const userId=document.getElementById('teacherUserSelect').value;
+const courseId=Number(document.getElementById('teacherCourseSelect').value);
+const online=document.getElementById('teacherOnline').checked;
+
+if(!userId||!courseId){
+message('teacherMessage','د استاد حساب او مضمون دواړه انتخاب کړئ.',true);
+return;
+}
+
+const selected=document.getElementById('teacherUserSelect');
+const selectedRole=selected.options[selected.selectedIndex]?.text||'';
+if(selectedRole.includes('admin')){
+message('teacherMessage','د مدیر حساب د استاد په توګه نه شئ ټاکلی.',true);
+return;
+}
+
+const {error:roleError}=await sb.rpc('admin_set_teacher_role',{target_user_id:userId});
+if(roleError){
+message('teacherMessage','د استاد رول بدل نه شو: '+roleError.message,true);
+return;
+}
+
+const {error:teacherError}=await sb.from('teachers').upsert({
+id:userId,
+course_id:courseId,
+is_approved:false,
+can_teach_online:online
+},{onConflict:'id'});
+
+if(teacherError){
+message('teacherMessage','د استاد معلومات ثبت نه شول: '+teacherError.message,true);
+return;
+}
+
+message('teacherMessage','استاد ثبت شو. اوس یې د استادانو له لېسته منظورولای شئ.');
+await loadTeacherList();
+}
+
+async function loadTeacherList(){
+const list=document.getElementById('teacherList');
+if(!list)return;
+const {data:teachers,error}=await sb.from('teachers').select('*');
+if(error){list.textContent='د استادانو لوډولو ستونزه: '+error.message;return;}
+if(!teachers?.length){list.innerHTML='<p class="muted">تر اوسه استاد نه دی ثبت شوی.</p>';return;}
+
+const {data:profiles}=await sb.from('profiles').select('id,full_name,phone');
+const profileMap=new Map((profiles||[]).map(p=>[p.id,p]));
+const courseMap=new Map(allCourses.map(c=>[String(c.id),courseName(c)]));
+
+list.innerHTML=teachers.map(t=>{
+const p=profileMap.get(t.id)||{};
+return `<div class="item">
+<b>${escapeHtml(p.full_name||'استاد')}</b>
+<p>ټیلیفون: ${escapeHtml(p.phone||'—')}</p>
+<p>مضمون: ${escapeHtml(courseMap.get(String(t.course_id))||('کورس #'+t.course_id))}</p>
+<p>آنلاین تدریس: ${t.can_teach_online?'اجازه لري':'اجازه نه لري'}</p>
+<p>حالت: ${t.is_approved?'منظور شوی':'لا منظور شوی نه دی'}</p>
+${t.is_approved
+?`<button class="secondary" onclick="reviewTeacher('${t.id}',false)">منظوري لغوه کړه</button>`
+:`<button onclick="reviewTeacher('${t.id}',true)">استاد منظور کړه</button>
+<button class="danger" onclick="reviewTeacher('${t.id}',false)">رد / غیرمنظور</button>`}
+</div>`;
+}).join('');
+}
+
+async function reviewTeacher(userId,approved){
+if(currentProfile?.role!=='admin'){alert('یوازې مدیر دا کار کولای شي.');return;}
+const {error}=await sb.from('teachers').update({is_approved:approved}).eq('id',userId);
+if(error){alert('بدلون ونه شو: '+error.message);return;}
+await loadTeacherList();
+}
+
 async function setEnrollment(id,status){
-  const {error}=await sb.from('enrollments').update({status}).eq('id',id);
-  if(error){alert('بدلون ونه شو: '+error.message);return}
-  loadAdmin();
+const {error}=await sb.from('enrollments').update({status}).eq('id',id);
+if(error){alert('بدلون ونه شو: '+error.message);return;}
+loadAdmin();
 }
+
 async function logout(){
-  await sb.auth.signOut();currentUser=null;currentProfile=null;
-  alert('له حسابه ووتل شو.');showPage('home');
+await sb.auth.signOut();
+currentUser=null;
+currentProfile=null;
+alert('له حسابه ووتل شو.');
+showPage('home');
 }
-sb.auth.onAuthStateChange((_event,session)=>{
-  currentUser=session?.user||null;
-  setTimeout(()=>refreshSession(),0);
-});
-  
-// د هېر شوي پټنوم لینک لېږل
+
 async function forgotPassword(){
-  const email = document.getElementById('authEmail').value.trim();
-  const msg = document.getElementById('authMsg');
-
-  if(!email){
-    msg.textContent = 'لومړی خپل برېښنالیک ولیکئ.';
-    msg.classList.remove('hidden');
-    return;
-  }
-
-  const {error} = await sb.auth.resetPasswordForEmail(email,{
-    redirectTo: window.location.origin + window.location.pathname
-  });
-
-  msg.textContent = error
-    ? 'ستونزه: ' + error.message
-    : 'د پټنوم د بدلولو لینک مو برېښنالیک ته ولېږل شو. خپل ایمیل وګورئ.';
-
-  msg.classList.remove('hidden');
+const email=document.getElementById('authEmail').value.trim();
+if(!email){message('authMsg','لومړی خپل برېښنالیک ولیکئ.',true);return;}
+const {error}=await sb.auth.resetPasswordForEmail(email,{
+redirectTo:window.location.origin+window.location.pathname
+});
+message('authMsg',error?'ستونزه: '+error.message:'د پټنوم د بدلولو لینک مو برېښنالیک ته ولېږل شو.',!!error);
 }
 
-// د بیا تنظیم لینک له پرانیستلو وروسته د نوي پټنوم بکس ښکاره کول
-sb.auth.onAuthStateChange((event, session)=>{
-  if(event === 'PASSWORD_RECOVERY' && session){
-    document.getElementById('resetPasswordBox').classList.remove('hidden');
-    document.getElementById('authForm').classList.add('hidden');
-  }
+async function updatePassword(){
+const password=document.getElementById('newPassword').value;
+const confirm=document.getElementById('confirmPassword').value;
+if(password.length<6){message('authMsg','پټنوم باید لږ تر لږه ۶ توري ولري.',true);return;}
+if(password!==confirm){message('authMsg','دواړه پټنومونه یو شان نه دي.',true);return;}
+const {error}=await sb.auth.updateUser({password});
+message('authMsg',error?'ستونزه: '+error.message:'ستاسو نوی پټنوم په بریالیتوب ثبت شو.',!!error);
+if(!error){
+document.getElementById('resetPasswordBox').classList.add('hidden');
+document.getElementById('authForm').classList.remove('hidden');
+}
+}
+
+sb.auth.onAuthStateChange((event,session)=>{
+currentUser=session?.user||null;
+if(event==='PASSWORD_RECOVERY'){
+document.getElementById('resetPasswordBox').classList.remove('hidden');
+document.getElementById('authForm').classList.add('hidden');
+}
+setTimeout(()=>refreshSession(),0);
 });
 
-// نوی پټنوم ثبتول
-async function updatePassword(){
-  const password = document.getElementById('newPassword').value;
-  const confirm = document.getElementById('confirmPassword').value;
-  const msg = document.getElementById('authMsg');
-
-  if(password.length < 6){
-    msg.textContent = 'پټنوم باید لږ تر لږه ۶ توري ولري.';
-    msg.classList.remove('hidden');
-    return;
-  }
-
-  if(password !== confirm){
-    msg.textContent = 'دواړه پټنومونه یو شان نه دي.';
-    msg.classList.remove('hidden');
-    return;
-  }
-
-  const {error} = await sb.auth.updateUser({password});
-
-  msg.textContent = error
-    ? 'ستونزه: ' + error.message
-    : 'ستاسو نوی پټنوم په بریالیتوب ثبت شو. اوس ننوتلی شئ.';
-
-  msg.classList.remove('hidden');
-
-  if(!error){
-    document.getElementById('resetPasswordBox').classList.add('hidden');
-    document.getElementById('authForm').classList.remove('hidden');
-  }
-}
-
-(async()=>{await loadCourses();await refreshSession()})();
+(async()=>{
+await loadCourses();
+await refreshSession();
+})();
 </script>
-  <a href="https://wa.me/93774514590"
-   target="_blank"
-   rel="noopener noreferrer"
-   style="position:fixed;bottom:22px;left:18px;z-index:9999;background:#25D366;color:white;padding:14px 20px;border-radius:50px;text-decoration:none;font-weight:bold;box-shadow:0 4px 15px rgba(0,0,0,.25);">
-   <span>WhatsApp اړیکه</span>
+
+<a href="https://wa.me/93774514590"
+target="_blank"
+rel="noopener noreferrer"
+style="position:fixed;bottom:22px;left:18px;z-index:9999;background:#25D366;color:white;padding:14px 20px;border-radius:50px;text-decoration:none;font-weight:bold;box-shadow:0 4px 15px rgba(0,0,0,.25)">
+WhatsApp اړیکه
 </a>
+
 </body>
 </html>
