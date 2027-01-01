@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ps" dir="rtl">
 <head>
@@ -153,7 +152,7 @@ footer{text-align:center;padding:25px;color:var(--muted)}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-// د خپل موجود Publishable Key ارزښت دلته ولیکئ.
+// خپل موجود Supabase Publishable Key د لاندې تشو نښو ترمنځ ولیکئ.
 const SUPABASE_URL = "https://tdtnujlxkydpobgdkdgc.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_T8lk-LAhWJzRh4UdAUL8iw_m7fskY-g";
 
@@ -169,6 +168,7 @@ return String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 
 function message(id,text,error=false){
 const el=document.getElementById(id);
+if(!el)return;
 el.textContent=text;
 el.classList.remove('hidden');
 el.classList.toggle('error',error);
@@ -317,6 +317,7 @@ out+='</div>';
 box.innerHTML=out;
 }
 
+/* د اډمین ډشبورډ */
 async function loadAdmin(){
 const box=document.getElementById('adminArea');
 if(!currentUser){box.textContent='د ادارې لپاره لومړی د مدیر حساب ته ننوځئ.';return;}
@@ -325,16 +326,42 @@ if(currentProfile?.role!=='admin'){box.textContent='دا برخه یوازې د 
 const {data:apps,error}=await sb.from('enrollments').select('*').order('created_at',{ascending:false});
 if(error){box.textContent='ستونزه: '+error.message;return;}
 
-const {data:profiles, error:profileError}=await sb.from('profiles').select('id,full_name,phone,role');
+const {data:profiles,error:profileError}=await sb.from('profiles').select('id,full_name,phone,role');
 if(profileError){box.textContent='د حسابونو لوډولو ستونزه: '+profileError.message;return;}
+
+const {data:financeRows,error:financeError}=await sb.from('finance_managers').select('id,is_approved,created_at');
+if(financeError){box.textContent='د مالي مدیرانو لوډولو ستونزه: '+financeError.message;return;}
 
 const profileMap=new Map((profiles||[]).map(p=>[p.id,p]));
 const courseMap=new Map(allCourses.map(c=>[String(c.id),courseName(c)]));
+const financeIds=new Set((financeRows||[]).map(f=>f.id));
 
 let out='<p><b>د غوښتنلیکونو مدیریت</b></p>';
 out+='<button class="secondary" onclick="logout()">له حسابه وتل</button>';
 
+/* د مالي مدیرانو مدیریت */
 out+=`
+<div class="card">
+<h3>د مالي مدیرانو مدیریت</h3>
+<p class="muted">نوی مالي مدیر د هغو حسابونو له منځه وټاکئ چې عادي زده‌کوونکي دي. د صلاحیت لغوه کول د پخوانیو مالي ریکارډونو د حذف کېدو سبب نه کېږي.</p>
+
+<label>د مالي مدیر حساب انتخاب کړئ</label>
+<select id="financeUserSelect">
+<option value="">د حساب انتخاب وکړئ</option>
+${(profiles||[]).filter(p=>p.role==='student'&&!financeIds.has(p.id)).map(p=>
+`<option value="${p.id}">${escapeHtml(p.full_name||'بې نومه')} — ${escapeHtml(p.phone||'بې ټیلیفونه')}</option>`
+).join('')}
+</select>
+
+<button type="button" onclick="assignFinanceManager()">مالي مدیر وټاکئ</button>
+<div id="financeMessage" class="status hidden"></div>
+</div>
+
+<div class="card">
+<h3>د مالي مدیرانو نوملړ</h3>
+<div id="financeManagerList">لوډ کېږي...</div>
+</div>
+
 <div class="card">
 <h3>د استادانو مدیریت</h3>
 <p class="muted">لومړی استاد باید په ویب‌سایټ کې خپل عادي حساب جوړ کړی وي. بیا یې له دې ځایه استاد ټاکلی شئ.</p>
@@ -354,10 +381,12 @@ ${allCourses.map(c=>`<option value="${Number(c.id)}">${escapeHtml(courseName(c))
 <button type="button" onclick="assignTeacher()">استاد ثبت او مضمون ورته وټاکئ</button>
 <div id="teacherMessage" class="status hidden"></div>
 </div>
+
 <div class="card">
 <h3>ثبت شوي استادان</h3>
 <div id="teacherList">استادان لوډ کېږي...</div>
 </div>
+
 <h3>د زده‌کوونکو غوښتنلیکونه</h3>`;
 
 if(!apps?.length)out+='<p>اوس مهال غوښتنلیک نشته.</p>';
@@ -376,7 +405,86 @@ out+=`<button onclick="setEnrollment(${Number(a.id)},'approved')">منظورول
 out+='</div>';
 }
 box.innerHTML=out;
+
+await loadFinanceManagerList(financeRows||[],profiles||[]);
 await loadTeacherList();
+}
+
+/* د مالي مدیرانو نوملړ */
+async function loadFinanceManagerList(rows,profiles){
+const list=document.getElementById('financeManagerList');
+if(!list)return;
+
+if(!rows.length){
+list.innerHTML='<p class="muted">تر اوسه مالي مدیر نه دی ثبت شوی.</p>';
+return;
+}
+
+const profileMap=new Map(profiles.map(p=>[p.id,p]));
+
+list.innerHTML=rows.map(f=>{
+const p=profileMap.get(f.id)||{};
+const active=!!f.is_approved&&p.role==='finance_manager';
+
+return `<div class="item">
+<b>${escapeHtml(p.full_name||'نامعلوم حساب')}</b>
+<p>ټیلیفون: ${escapeHtml(p.phone||'—')}</p>
+<p>حالت: <span class="pill">${active?'فعال':'غیرفعال'}</span></p>
+${active
+?`<button class="danger" onclick="revokeFinanceManager('${f.id}')">د مالي مدیر صلاحیت لغوه کړه</button>`
+:`<p class="muted">دا حساب اوس د مالي مدیر صلاحیت نه لري.</p>`}
+</div>`;
+}).join('');
+}
+
+/* نوی مالي مدیر ټاکل */
+async function assignFinanceManager(){
+if(currentProfile?.role!=='admin'){
+message('financeMessage','یوازې اډمین دا کار کولای شي.',true);
+return;
+}
+
+const userId=document.getElementById('financeUserSelect')?.value;
+if(!userId){
+message('financeMessage','لومړی د حساب انتخاب وکړئ.',true);
+return;
+}
+
+const {error}=await sb.rpc('admin_assign_finance_manager',{
+target_user_id:userId
+});
+
+if(error){
+message('financeMessage','مالي مدیر ونه ټاکل شو: '+error.message,true);
+return;
+}
+
+message('financeMessage','مالي مدیر په بریالیتوب وټاکل شو.');
+await refreshSession();
+await loadAdmin();
+}
+
+/* د مالي مدیر صلاحیت لغوه کول */
+async function revokeFinanceManager(userId){
+if(currentProfile?.role!=='admin'){
+alert('یوازې اډمین دا کار کولای شي.');
+return;
+}
+
+if(!confirm('ایا د دې مالي مدیر صلاحیت لغوه کوئ؟ پخواني مالي ریکارډونه به خوندي پاتې شي.'))return;
+
+const {error}=await sb.rpc('admin_revoke_finance_manager',{
+target_user_id:userId
+});
+
+if(error){
+alert('صلاحیت لغوه نه شو: '+error.message);
+return;
+}
+
+alert('د مالي مدیر صلاحیت لغوه شو. پخواني مالي ریکارډونه خوندي پاتې دي.');
+await refreshSession();
+await loadAdmin();
 }
 
 async function assignTeacher(){
