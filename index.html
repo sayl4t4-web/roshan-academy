@@ -348,7 +348,7 @@ out+=`
 <label>د مالي مدیر حساب انتخاب کړئ</label>
 <select id="financeUserSelect">
 <option value="">د حساب انتخاب وکړئ</option>
-${(profiles||[]).filter(p=>p.role==='student'&&!financeIds.has(p.id)).map(p=>
+${(profiles||[]).filter(p=>p.role==='student').map(p=>
 `<option value="${p.id}">${escapeHtml(p.full_name||'بې نومه')} — ${escapeHtml(p.phone||'بې ټیلیفونه')}</option>`
 ).join('')}
 </select>
